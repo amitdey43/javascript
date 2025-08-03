@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: start;
+            min-height: 100vh;
+            background-color: rgb(41, 199, 173);
+            padding-top: 10rem;
+        }
+        .taskmanager{ 
+            padding: 1.5rem 0;
+            margin-bottom:2rem;
+            height:25vh;
+            width:550px;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            border-radius: .5rem;
+        }
+        .form,form{
+            width:100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #tasktext{
+            width:70%;
+            height:2.5rem;
+            border-top-left-radius: 0.3rem;
+            border-bottom-left-radius: 0.3rem;
+            border: none;
+            background-color: rgba(191, 193, 195, 0.352);
+            padding-left: 1rem;
+        }
+        #button{
+            height:2.5rem;
+            width:80px;
+            border-top-right-radius: 0.3rem;
+            border-bottom-right-radius: 0.3rem;
+            border: none;
+            background-color: orange;
+        }
+        .confirm{
+            padding-top: 1.7rem;
+            width:60%;
+            background-color: whitesmoke;
+            height:10rem;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            top:40%;
+            left:20%;
+            /* transform: translate(-50%,-50%); */
+            border-radius: 0.5rem;
+            animation-name: juu;
+            animation-duration: 0.2s;
+            animation-iteration-count: 1;
+            animation-timing-function: linear;
+            h3{
+                font-size:25px;
+            }
+            p{
+                font-size: 17px;
+            }
+        }
+        @keyframes juu{
+            from{
+                transform: scale(0);
+                opacity: 0;
+            }
+            to{
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .khela{
+            width:100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            button{
+                border: none;
+                width:50%;
+                height:2.7rem;
+                font-size: 17px;
+                font-weight: 550;
+            }
+            button:first-child{
+                border-right: .05px solid black;
+            }
+            button:nth-child(n){
+                border-top: .05px solid black;
+            }
+        }
+        #cancel{
+            border-bottom-left-radius: 0.5rem;     
+        }
+        #con{
+            border-bottom-right-radius: 0.5rem;     
+        }
+        .tasklist{
+            width:80%;
+            display: grid;
+            gap:1rem;
+            grid-template-columns:repeat(auto-fill, 270px);
+            justify-content: center;
+        }
+        .container{
+            width:100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .taskcontainer{
+            height:200px;
+            border-radius: .5rem;
+            background-color: brown;
+            display: flex;
+            justify-content: space-around;
+            flex-direction: column;
+            align-items: center;
+            color:white;
+            font-weight: 600;
+            font-size: 17px;
+        }
+        
+        .completed,.deleted{
+            background-color: white;
+            color:green;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 100;
+            height:2.1rem;
+            width:90%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius:1.7rem;
+            transition: all .2s linear;
+            cursor: pointer;
+        }
+        .completed:hover{
+            transform: scale(1.05);
+        }
+        .deleted:hover{
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="taskmanager">
+            <h1>Task Manager ✅</h1>
+            <div class="form">
+                <form id="fo">
+                    <input type="text" id="tasktext" placeholder="Add a task...">
+                    <button id="button">Add Task</button>
+                </form>
+            </div>
+        </div>
+        <div class="tasklist">
+            
+        </div>
+        <div class="confirm">
+            <h3>Confirm your action</h3>
+            <p>Are you really sure that you want to <strong>delete</strong> this task?</p>
+            <div class="khela">
+                <button id="cancel">Cancel</button>
+                <button id="con">Confirm</button>
+            </div>
+        </div>
+    </div>
+   <script>
+            let ltext=JSON.parse(localStorage.getItem("textt")) || [];
+            let inputtask= document.querySelector("#tasktext");
+            let inputb= document.querySelector("#button");
+            let tasklist= document.querySelector(".tasklist");
+            let confirm= document.querySelector(".confirm");
+            window.onload = renderr;
+
+            inputb.addEventListener("click",(event)=>{
+                event.preventDefault();
+                if(inputtask.value!=""){
+                    let textState= {
+                        text:inputtask.value.trim(),
+                        state:false
+                    }
+                    let x=0;
+                    ltext.forEach(lltext=>{
+                        if(lltext.text===textState.text){
+                            alert("You allready add the task");
+                            x=1;
+                            inputtask.value="";
+                        }
+                    })
+                    if(x) return;
+                    ltext.push(textState); 
+                    localStorage.setItem("textt",JSON.stringify(ltext));
+                    let taskcontainer= document.createElement("div");
+                    taskcontainer.classList.add("taskcontainer");
+                    let para= document.createElement("p");
+                    let stst= "pending";
+                    if(textState.state){
+                        stst= "completed";
+                    }
+                    let para1= document.createElement("p");
+                    taskcontainer.classList.add(stst);
+                    para.innerText= textState.text;
+                    para1.innerText= stst;
+                    taskcontainer.append(para);
+                    taskcontainer.append(para1);
+                    tasklist.appendChild(taskcontainer);
+                    let complete= document.createElement("div");
+                    let para2= document.createElement("p");
+                    para2.innerText="MARK AS COMPLETE";
+                    complete.appendChild(para2);
+                    complete.classList.add("completed");
+                    taskcontainer.appendChild(complete);
+                    let deletee= document.createElement("div");
+                    let para3= document.createElement("p");
+                    para3.innerText="DELETE";
+                    deletee.appendChild(para3);
+                    deletee.classList.add("deleted");
+                    deletee.addEventListener("click", function() {
+                        confirm.style.display= "flex";
+                        let con= document.querySelector("#con");
+                        let cancel= document.querySelector("#cancel");
+                        con.addEventListener("click",()=>{
+                            let task = deletee.parentElement;
+                            let taskText = task.querySelectorAll("p")[0].innerText; 
+                            ltext = ltext.filter(item => item.text !== taskText); 
+                            localStorage.setItem("textt", JSON.stringify(ltext)); 
+                            task.remove();
+                            confirm.style.display= "none";
+                        })
+                        cancel.addEventListener("click",()=>{
+                            confirm.style.display= "none";
+                        })
+                    });
+                    complete.addEventListener("click",()=>{
+                        let main= complete.parentElement;
+                        let p= main.querySelectorAll("p")[1];
+                        p.innerText="Completed";
+                        taskcontainer.style.cssText= "background-color: green;"
+                    })
+                    taskcontainer.appendChild(deletee);
+                    inputtask.value="";
+                }
+            })
+            function renderr(){
+                ltext.forEach((lltext) => {
+                    let taskcontainer= document.createElement("div");
+                    taskcontainer.classList.add("taskcontainer");
+                    let para= document.createElement("p");
+                    let stst= "pending";
+                    if(lltext.state){
+                        stst= "completed";
+                    }
+                    let para1= document.createElement("p");
+                    taskcontainer.classList.add(stst);
+                    para.innerText= lltext.text;
+                    para1.innerText= stst;
+                    taskcontainer.append(para);
+                    taskcontainer.append(para1);
+                    tasklist.appendChild(taskcontainer);
+
+                    let complete= document.createElement("div");
+                    let para2= document.createElement("p");
+                    para2.innerText="MARK AS COMPLETE";
+                    complete.appendChild(para2);
+                    complete.classList.add("completed");
+                    taskcontainer.appendChild(complete);
+
+                    let deletee= document.createElement("div");
+                    let para3= document.createElement("p");
+                    para3.innerText="DELETE";
+                    deletee.appendChild(para3);
+                    deletee.classList.add("deleted");
+                    
+                    
+                    taskcontainer.appendChild(deletee);
+                    deletee.addEventListener("click", function() {
+                        confirm.style.display= "flex";
+                        let con= document.querySelector("#con");
+                        let cancel= document.querySelector("#cancel");
+                        con.addEventListener("click",()=>{
+                            let task = deletee.parentElement;
+                            let taskText = task.querySelectorAll("p")[0].innerText; 
+                            ltext = ltext.filter(item => item.text !== taskText); 
+                            localStorage.setItem("textt", JSON.stringify(ltext)); 
+                            task.remove();
+                            confirm.style.display= "none";
+                        })
+                        cancel.addEventListener("click",()=>{
+                            confirm.style.display= "none";
+                        })
+                    });
+                    complete.addEventListener("click",()=>{
+                        let main= complete.parentElement;
+                        let p= main.querySelectorAll("p")[1];
+                        p.innerText="Completed";
+                        taskcontainer.style.cssText= "background-color: green;"
+                    })
+                    
+                });
+            }
+
+   </script>
+</body>
+</html>

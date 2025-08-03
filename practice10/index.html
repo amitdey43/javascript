@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body{
+        min-height: 100vh;
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .weatherapp{
+        width:400px;
+        background-color: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+      }
+      .searchbox,form{
+        width:100%;
+      }
+      form{
+        display: flex;
+        justify-content: center;
+      }
+      #inputbox{
+        width:85%;
+        padding: 15px;
+        border-radius: 10px;
+        /* text-transform: capitalize; */
+        font-size: 17px;
+        margin-right:10px;
+        background-color: aliceblue;
+        border: none;
+        outline: none;
+      }
+      #sbutton{
+        height:53.2px;
+        width:53.2px;
+        border-radius: 50%;
+        background-color: aliceblue;
+        border: none;
+      }
+      .weatherbox{
+        display: none;
+        flex-direction: column;
+        align-items: center;
+      }
+      .tem{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        p{
+          font-size:22px;
+          font-weight: 600;
+          margin:10px 0;
+        }
+      }
+      #deg{
+        font-size:40px;
+        font-weight: bolder;
+        sup{
+          font-size:22px;
+          font-weight: 600;
+        }
+      }
+      #jaiga{
+        text-align: center;
+      }
+      .details img{
+        height:60px;
+        width:60px;
+        margin-right: 7px;
+      }
+      .humidity i{
+        font-size: 47px;
+        margin-right: 10px;
+      }
+      .humidity,.winds{
+        display: flex;
+        align-items: center;
+      }
+      .details{
+        width:100%;
+        margin: 2rem 0;
+      }
+      .details{
+        display: flex;
+        justify-content: space-around;
+      }
+      .temp img{
+        height:270px;
+        width:300px;
+        margin:1.5rem 0;
+      }
+    </style>
+</head>
+<body>
+  <div class="weatherapp">
+    <div class="searchbox">
+      <form>
+        <input type="text" id="inputbox" placeholder="search for a location">
+        <button class="fa-solid fa-magnifying-glass" id="sbutton"></button>
+      </form>
+    </div>
+    <div class="weatherbox">
+      <div class="temp">
+        <img src="./Sunny.png" id="photu">
+        <div class="tem">
+          <h2 id="deg">20<sup>°C</sup></h2>
+          <p id="sky">Sunny</p>
+          <p id="jaiga"></p>
+        </div>
+      </div>
+      <div class="details">
+        <div class="humidity">
+          <i class="fa-solid fa-droplet"></i>
+          <div class="div1">
+            <p id="huper">20%</p>
+            <p>Humidity</p>
+          </div>
+        </div>
+        <div class="winds">
+          <img src="./winds.png">
+          <div class="div2">
+            <p id="hawaspeed">2.64Km/H</p>
+            <p>Wind Speed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    <script src="https://kit.fontawesome.com/e30a8908a2.js" crossorigin="anonymous"></script>
+    <script>
+      let inputbox= document.querySelector("#inputbox");
+      let tempimg= document.querySelector("#photu");
+      let gorom= document.querySelector("#deg");
+      let sky= document.querySelector("#sky");
+      let huper= document.querySelector("#huper");
+      let jaiga= document.querySelector("#jaiga");
+      let weatherbox= document.querySelector(".weatherbox");
+      let hawaspeed= document.querySelector("#hawaspeed");
+      let sbutton= document.querySelector("#sbutton");
+      let weatherapp= document.querySelector(".weatherapp");
+      let checkweather= async (city)=>{
+        let link = await fetch(`http://api.weatherapi.com/v1/current.json?key=7de202d678e647afbf054303252903&q=${city}&aqi=yes`);
+        let response= await link.json();
+        if(response.error){
+            weatherbox.innerHTML= `<p>Place not found</p> <br> <img src="./error.png">`;
+            return;
+        }
+        tempimg.src= `./${response.current.condition.text}.png`;
+        gorom.outerHTML=`<h2 id="deg">${response.current.temp_c}<sup>°C</sup></h2>`;
+        gorom = document.querySelector("#deg");
+        sky.innerText=response.current.condition.text;
+        huper.innerText=`${response.current.humidity}%`;
+        hawaspeed.innerText=`${response.current.wind_kph}Km/H`;
+        jaiga.innerText=`${response.location.name} ${response.location.region} ${response.location.country}`;
+      }
+      sbutton.addEventListener("click",(evt)=>{
+        evt.preventDefault();
+        weatherbox.style.display= "flex";
+        checkweather(inputbox.value);
+      })
+    </script>
+</body>
+</html>

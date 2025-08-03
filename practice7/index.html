@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:o;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            min-height: 100vh;
+            background-color:bisque;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            width:27%;
+            min-height: 70vh;
+            background-color: whitesmoke;
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+        h2{
+            text-align: center;
+            font-size: 2rem;
+        }
+        label{
+            display: block;
+            margin:1rem 0;
+        }
+        .dropdown{
+            display: flex;
+            justify-content: space-between;
+        }
+        i{
+            padding-top: 3rem;
+            align-self: center;
+        }
+        .selectContainer{
+            display: flex;
+            align-items: center;
+        }
+        img{
+            height:2.7rem;
+        }
+        select{
+            height:1.7rem;
+        }
+        input,button{
+            width:100%;
+            height:3rem;
+            border-radius: 0.5rem;
+            border: none; 
+        }
+        button{
+            background-color: rgb(27, 127, 127);
+            color:white;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        #msg,button,.dropdown{
+            margin:1rem 0;
+        }
+        input{
+            margin:1rem 0 0 0;
+        }
+        p,label{
+            font-size: 1.1rem;
+        }
+        input{
+            padding-left: .5rem;
+            background-color: rgb(181, 220, 220);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Currency Converter</h2>
+        <form>
+            <div class="amount">
+                <label for="amo">Enter Amount :</label>
+                <input type="text" value="1" id="amo">
+            </div>
+            <div class="dropdown">
+                <div class="form">
+                    <p>Form</p>
+                    <div class="selectContainer">
+                        <img src="https://flagsapi.com/US/flat/64.png">
+                        <select name="from" class="select">
+                           
+                        </select>
+                    </div>
+                </div>
+                <i class="fa-solid fa-right-left"></i>
+                <div class="to">
+                    <p>To</p>
+                    <div class="selectContainer">
+                        <img src="https://flagsapi.com/IN/flat/64.png">
+                        <select name="to" class="select">
+                           
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <p id="msg"> 1USD = 80INR</p>
+            <button>Get Exchange Rate</button>
+        </form>
+    </div>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="./app.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>

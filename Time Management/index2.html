@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        .divv{
+            display: flex;
+            position: relative;
+            height:250px;
+            width:250px;
+        }
+        #displayTime{
+            position: absolute;
+            top:50%;
+            left:50%;
+            transform: translate(-50%,-100%);
+            color: rgb(184, 149, 37);
+            text-shadow: 1px 1px 3px white;
+        }
+        #frame{
+            height: 100%;
+            width:100%;
+            border-radius: 50%;
+            box-shadow: 1px 1px 5px white;
+        }
+        .contain{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border:1px solid black;
+            width:400px;
+            border-radius: 5px;
+            box-shadow: 1px 1px 10px black;
+            background-color:black;
+            margin:2rem;
+        }
+        .img{
+            display:flex;
+            img{
+                height:100px;
+                width:100px;
+            }
+            align-items: end;
+        }
+        #restart{
+            height:95px;
+            width:95px;
+            margin-bottom: 9px;
+        }
+        #pause{
+            height:110px;
+            width:95px;
+        }
+        #start{
+            height:150px;
+            width:150px;
+        }
+        .div{
+            height:40px;
+            width:100vw;
+            position:absolute;
+            top:0%;
+            background-color: black;
+            display: none;
+            color:white;
+            font-size: 17px;
+            font-weight: 600;
+            padding-left: 2rem;
+            align-items: center;
+        }
+        body{
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Do you wanna work efficiently?<br>Try pomodoro technique</h1>
+    <input type="radio" name="select" id="select1">
+    <label for="select1">Yes</label>
+    <input type="radio" name="select" id="select2">
+    <label for="select2">No</label>
+    <br><br>
+    <label for="study">For how much time you are gonna study for :</label>
+    <input type="text"  id="study" placeholder="00:00:00">
+    <br><br>
+    <label for="study1">Short break duration :</label>
+    <input type="text"  id="study1" placeholder="00:00:00">
+    <div class="contain">
+        <div class="divv">
+            <img src="./OIP-removebg-preview.png" id="frame">
+            <h1 id="displayTime">00:00:00</h1>
+        </div>
+        <div class="img">
+            <img src="./Screenshot_2025-03-18_081348-removebg-preview.png" id="pause" onclick="watchPause()">
+            <img src="./Screenshot_2025-03-18_081215-removebg-preview.png" id="start" onClick="stopWatchStart()">
+            <img src="./restart-256.png" id="restart" onclick="watchRestart()">
+        </div>
+    </div>
+    <div class="div"></div>
+    <audio src="./crow-of-cock-104731.mp3" id="cock"></audio>
+    <script>
+        let div = document.querySelector(".div");
+if ("Notification" in window) {
+    Notification.requestPermission().then(function(permission) {
+        if (Notification.permission !== "granted") {
+            alert("please allow notification access");
+            location.reload();
+        }
+    });
+}
+
+let [hours, minutes, second] = [0, 0, 0];
+let displayTime = document.querySelector("#displayTime");
+let timer = null;
+let isWorkPeriod = true; 
+
+function formatTime(unit) {
+    return unit < 10 ? "0" + unit : unit;
+}
+
+function stopwatch() {
+    second++;
+    if (second == 60) {
+        second = 0;
+        minutes++;
+        if (minutes == 60) {
+            minutes = 0;
+            hours++;
+        }
+    }
+    let h = formatTime(hours);
+    let m = formatTime(minutes);
+    let s = formatTime(second);
+    displayTime.innerHTML = h + ":" + m + ":" + s;
+
+    let study = document.querySelector("#study").value;
+    let stu = study.split(":");
+    let study1 = document.querySelector("#study1").value;
+    let stu1 = study1.split(":");
+
+    if (isWorkPeriod && stu[0] == hours && stu[1] == minutes && stu[2] == second) {
+        div.style.display = "flex";
+        div.innerHTML = "<p>It's time to break 🥳</p>";
+        setTimeout(() => {
+            div.style.display = "none";
+        }, 1500);
+        document.getElementById("cock").play();
+        watchRestart();
+        isWorkPeriod = false;
+        stopWatchStart();
+    } else if (!isWorkPeriod && stu1[0] == hours && stu1[1] == minutes && stu1[2] == second) {
+        div.style.display = "flex";
+        div.innerHTML = "<p>Break's over! Time to work 🎯</p>";
+        setTimeout(() => {
+            div.style.display = "none";
+        }, 1500);
+        document.getElementById("cock").play();
+        watchRestart();
+        isWorkPeriod = true;
+        stopWatchStart();
+    }
+}
+
+function stopWatchStart() {
+    div.style.display = "flex";
+    div.innerHTML = isWorkPeriod ? "<p>It's time to work</p>" : "<p>Enjoy your break</p>";
+    setTimeout(() => {
+        div.style.display = "none";
+    }, 1500);
+    if (timer != null) {
+        clearInterval(timer);
+    }
+    timer = setInterval(stopwatch, 1000);
+}
+
+function watchPause() {
+    clearInterval(timer);
+}
+
+function watchRestart() {
+    clearInterval(timer);
+    [hours, minutes, second] = [0, 0, 0];
+    let h = formatTime(hours);
+    let m = formatTime(minutes);
+    let s = formatTime(second);
+    displayTime.innerHTML = h + ":" + m + ":" + s;
+}
+
+    </script>
+</html>

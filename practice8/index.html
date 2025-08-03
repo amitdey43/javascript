@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            min-height: 100vh;
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .calculator{
+            background-color: white;
+            height: 55vh;
+            width:22%;
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            padding: 1.2rem;
+            gap:.7rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: .5rem;
+            .output{
+                background-color: rgb(138, 35, 201);
+                color:white;
+                grid-column-start: 1;
+                grid-column-end: 5;
+                display: flex;
+                justify-content: end;
+                align-items: center;
+                padding:.7rem;
+                border-radius: .5rem;
+            }
+            button{
+                border-radius: .5rem;
+                border: none;
+                background: none;
+                box-shadow: 2px 2px 7px black;
+                font-size: 1.3rem;
+                font-weight: 700;
+                transition: all 0.1s linear;
+            }
+            button:hover{
+                background-color: rgba(137, 35, 201, 0.462);
+            }
+        }
+        .spantwo{
+            grid-column: span 2;
+        
+        }
+        #equal{
+            background-color: rgb(138, 35, 201);
+            color: white;
+        }
+        #equal:hover{
+            background-color: rgb(108, 27, 158);
+        }
+        @media (max-width:500px){
+            .calculator{
+                height:40vh;
+                width: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+       
+        <div class="output">
+            <div class="display">0</div>
+        </div>
+        <button id="clear" class="spantwo">C</button>
+        <button id="back">&larr;</button>
+        <button class="function" id="devide">÷</button>
+        <button class="number">7</button>
+        <button class="number">8</button>
+        <button class="number">9</button>
+        <button class="function" id="gun">×</button>
+        <button class="number">4</button>
+        <button class="number">5</button>
+        <button class="number">6</button>
+        <button class="function" id="minus">-</button>
+        <button class="number">1</button>
+        <button class="number">2</button>
+        <button class="number">3</button>
+        <button class="function" id="plus">+</button>
+        <button id="dot">.</button>
+        <button class="number">0</button>
+        <button id="equal" class="spantwo">=</button>
+    </div>
+    <audio src="./key-press-263640.mp3" id="audio"></audio>
+    <script src="./script.js"></script>
+</body>
+</html>

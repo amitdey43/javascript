@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin:0;
+        }
+        h1{
+            margin:3rem;
+            text-align: center;
+        }
+        body{
+            height:100vh;
+            background-color: rgb(180, 177, 177);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            width:50%;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 2px 2px 5px black;
+        }
+        label{
+            display: block;
+            font-size: 1.5rem;
+            margin:.5rem;
+        }
+        #title,#description,#date,#time{
+            width:98%;
+            height:1.7rem;
+            margin:.5rem 0;
+            padding-left: 1rem;
+        }
+        button{
+            width:100%;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background-color: yellowgreen;
+            height:2rem;
+            border: 0;
+            margin:.5rem 0;
+        }
+        table{
+            width:100%;
+            border-collapse: collapse;
+            color: white;
+            background-color: yellowgreen;
+            tr{
+                padding: 10px;
+                height:1.5rem;
+            }   
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Reminder To Complete Tasks</h1>
+        <label for="title">Title :</74label>
+        <input type="text" id="title" placeholder="Add Task Title">
+        <label for="description">Description :</label>
+        <input type="text" id="description" placeholder="Add Task Description">
+        <label for="date">Date :</label placeholder="Add Date">
+        <input type="date" id="date">
+        <label for="time">Time :</label>
+        <input type="time" id="time" placeholder="Add Time">
+    
+        <button onclick="scheduleReminder()" id="clickkoro">Schedule Reminder</button>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th >Title</th>
+                    <th>Description</th>
+                    <th>Date & Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="reminderTableBody"></tbody>
+        </table>
+    </div>
+    <audio src="./crow-of-cock-104731.mp3" id="cock"></audio>
+    <script>
+        let data= JSON.parse(localStorage.getItem("dataa")) || [];
+        if("Notification" in window){
+            Notification.requestPermission().then(function(permission){
+                if(Notification.permission !=="granted"){
+                    alert("please allow notification access");
+                    location.reload();
+                }
+            })
+        }
+        window.onload= khela;
+        function scheduleReminder(){
+            let date= document.querySelector("#date").value;
+            let title= document.querySelector("#title").value;
+            let description= document.querySelector("#description").value;
+            let time= document.querySelector("#time").value;
+            
+            let dateString= date+" "+time;
+            let datac= {
+                titlee:title,
+                descriptionn:description,
+                datetimee:dateString
+            }
+            data.push(datac);
+            let scheduleDate= new Date(dateString);
+            let originaldate= new Date();
+            let timeRemain= scheduleDate - originaldate;
+            if(timeRemain>0){
+                let timeOut= setTimeout(()=>{
+                    document.getElementById("cock").play();
+                    var notification= new Notification(title,{
+                        body:description,
+                        requireInteraction:true
+                    });
+                },timeRemain);
+            }
+            else{
+                alert("Past time can not be entered");
+                return;
+            }
+            remindMe(title,description,dateString);
+            localStorage.setItem("dataa",JSON.stringify(data));
+        }
+        function khela(){
+            data.forEach((dat)=>{
+                let row= document.querySelector("#reminderTableBody").insertRow();
+                let titlecell=  row.insertCell(0);
+                let descriptioncell=  row.insertCell(1);
+                let datetime=  row.insertCell(2);
+                let action=  row.insertCell(3);
+                titlecell.innerText= dat.titlee;
+                descriptioncell.innerText= dat.descriptionn;
+                datetime.innerText= dat.datetimee;
+                action.innerHTML='<button onClick="deleteRow(this);"> Delete </button>';
+
+                let scheduleDate= new Date(dat.datetimee);
+                let originaldate= new Date();
+                let timeRemain= scheduleDate - originaldate;
+                if(timeRemain>0){
+                    let timeOut= setTimeout(()=>{
+                        document.getElementById("cock").play();
+                        var notification= new Notification(dat.titlee,{
+                            body:dat.descriptionn,
+                            requireInteraction:true
+                        });
+                    },timeRemain);
+    
+                }
+                })
+            
+        }
+        function remindMe(title,description,dateString){
+            
+            let row= document.querySelector("#reminderTableBody").insertRow();
+            let titlecell=  row.insertCell(0);
+            let descriptioncell=  row.insertCell(1);
+            let datetime=  row.insertCell(2);
+            let action=  row.insertCell(3);
+            titlecell.innerText= title;
+            descriptioncell.innerHTML= description;
+            datetime.innerText= dateString;
+            action.innerHTML='<button onClick="deleteRow(this);"> Delete </button>';
+        }
+        function deleteRow(button){
+            let row= button.closest("tr");
+            let cells= row.cells;
+            console.log(cells[2]);
+            
+            data= data.filter((items)=>
+                items.datetimee!==cells[2].innerText
+            )
+            
+            localStorage.setItem("dataa",JSON.stringify(data));
+            row.remove();
+        }
+
+
+        var botam=document.querySelector("#clickkoro");
+        botam.addEventListener("click",()=>{
+            botam.style.backgroundColor= "green"
+        setTimeout(()=>{
+            botam.style.backgroundColor= "yellowgreen"
+        },1000)
+        })
+    </script>
+</body>
+</html>

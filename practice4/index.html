@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin:0;
+            box-sizing: border-box;
+            color:white;
+        }
+        html,body{
+            height:100%;
+            width:100%;
+            background-color: #000;
+        }
+        .elem h1{
+            font-size: 100px;
+        }
+        .elem{
+            border-bottom: 2px solid white;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            
+            img{
+                height:130px;
+                width:130px;
+                object-fit: cover;
+                object-position: center;
+                border-radius: 50%;
+                position: absolute;
+                opacity: 0;
+                transition: opacity linear 0.2s;
+                mix-blend-mode: difference;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="elem">
+        <h1>Virat Kholi</h1>
+        <img src="./virat.jpeg">
+    </div>
+    <div class="elem">
+        <h1>Rohit Sharma</h1>
+        <img src="./rohit.jpeg" alt="">
+    </div>
+    <div class="elem">
+        <h1>Ms Dhoni</h1>
+        <img src="./dhoni.jpeg" alt="">
+    </div>
+    <div class="elem">
+        <h1>Jasprit Bumrah</h1>
+        <img src="./bumrah.jpeg" alt="">
+    </div>
+    <script>
+        let elem = document.querySelectorAll(".elem")
+        elem.forEach(function(val,idx){
+            val.addEventListener("mousemove",(details)=>{
+                val.childNodes[3].style.left= details.x+"px";
+                val.childNodes[3].style.top= details.y+"px";
+            })
+            val.addEventListener("mouseleave",()=>{
+                val.childNodes[3].style.opacity=0;
+            })
+            val.addEventListener("mouseenter",()=>{
+                val.childNodes[3].style.opacity=1;
+            })
+        })
+    </script>
+</body>
+</html>

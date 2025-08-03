@@ -1,0 +1,31 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+.body{
+   height:100vh;
+   width:100vw; 
+   background-color: seagreen;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+}
+img{
+    height:400px;
+    width:300px;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: center;
+}
+.love{
+    height:50px;
+    width:50px;
+    border-radius: 50%;
+    background-color: white;
+    position: absolute;
+    transform: scale(0);
+    opacity: 0;
+    transition: transform linear 0.2s;
+}
